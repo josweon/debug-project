@@ -34,7 +34,8 @@ public class BookingService {
     }
 
     public List<Booking> getBookingsByConcert(Long concertId) {
-        return bookingRepository.findAll();
+        List<Booking> byConcert = getAllBookings().stream().filter(b -> b.getConcert().getId() == concertId).toList();
+        return byConcert;
     }
 
     @Transactional
