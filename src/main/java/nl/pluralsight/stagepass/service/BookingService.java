@@ -45,6 +45,13 @@ public class BookingService {
         booking.setTotalPrice(BigDecimal.ZERO);
 
         // Set booking date and concert reference
+        int tickets = booking.getNumberOfTickets();
+
+        if (concert.getAvailableSeats() < tickets) {
+            throw new InsufficientSeatsException("Not enough seats available");
+        }
+        concert.setAvailableSeats(concert.getAvailableSeats() - tickets);
+
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
 
