@@ -8,6 +8,7 @@ import nl.pluralsight.stagepass.repository.ConcertRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -42,7 +43,8 @@ public class BookingService {
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
 
         // Compute total price
-        booking.setTotalPrice(BigDecimal.ZERO);
+        BigDecimal totalPrice = concert.getTicketPrice().multiply(BigDecimal.valueOf(booking.getNumberOfTickets()));
+        booking.setTotalPrice(totalPrice);
 
         // Set booking date and concert reference
         int tickets = booking.getNumberOfTickets();
