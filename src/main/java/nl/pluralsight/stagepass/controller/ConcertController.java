@@ -50,7 +50,7 @@ public class ConcertController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteConcert(@PathVariable Long id) {
         if (concertService.deleteConcert(id)) {
-            return ResponseEntity.ok().build();
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
         return ResponseEntity.notFound().build();
     }
